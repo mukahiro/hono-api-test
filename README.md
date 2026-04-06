@@ -54,40 +54,44 @@ AuthZ: Authorization (認可)
 通常は以下の命名規則に従う。  
 なお、各規則は以下の通り。
 
-|名前|規則|  
-|kebab-case|すべて小文字で、単語間をハイフンでつなぐ。|  
-|camelCase|最初の単語は小文字で始め、2つ目以降の単語の先頭を大文字にする。|  
-|PascalCase|すべての単語の先頭を大文字にする。|  
-|snake_case|すべて小文字で、単語間をアンダースコアでつなぐ。|  
-|SCREAMING_SNAKE_CASE|すべて大文字で、単語間をアンダースコアでつなぐ。|
+| 名前|規則|  
+| kebab-case | すべて小文字で、単語間をハイフンでつなぐ。 |  
+| --- | --- |  
+| camelCase | 最初の単語は小文字で始め、2つ目以降の単語の先頭を大文字にする。 |  
+| PascalCase | すべての単語の先頭を大文字にする。 |  
+| snake_case | すべて小文字で、単語間をアンダースコアでつなぐ。 |  
+| SCREAMING_SNAKE_CASE | すべて大文字で、単語間をアンダースコアでつなぐ。 |
 
 ## 全体
 - notは使わない（二重否定になるリスク: !isNotAdmin）
 - 略語を使いすぎない（一般的な略語は用いて良いが、自分だけが使うような略語は禁止）
 
 ## ディレクトリ・ファイル
-|対象|ケース|  
-|ディレクトリ名|kebab-case|  
-|ファイル名|kebab-case|  
-|コンポネント名(JSX)|PascalCase|
+| 対象 | ケース |  
+| --- | --- |  
+| ディレクトリ名 | kebab-case |  
+| ファイル名 | kebab-case |  
+| コンポネント名(JSX) | PascalCase |
 
 OS間での大文字小文字のトラブルを防止するため、kebab-caseを用いる。
 
 ## 変数・定数・関数
-|対象|ケース|  
-|変数|camelCase|  
-|関数|camelCase|  
-|定数|SCREAMING_SNAKE_CASE|
+| 対象 | ケース |  
+| --- | --- |  
+| 変数 | camelCase |  
+| 関数 | camelCase |  
+| 定数 | SCREAMING_SNAKE_CASE |
 
 関数は動詞で始める。findUser()  
 変数・定数でbooleanの場合はis,has,should,canなどで始める。isAdmin
 
 ## クラス・型・インターフェイス
-|対象|ケース|  
-|ファイル名|kebab-case|  
-|クラス名|PascalCase|  
-|型名|PascalCase|  
-|インターフェイス名|PascalCase|
+| 対象 | ケース |  
+| --- | --- |  
+| ファイル名 | kebab-case |  
+| クラス名 | PascalCase |  
+| 型名 | PascalCase |  
+| インターフェイス名 | PascalCase |
 
 インターフェイス名の接頭辞にIをつけるのは時代遅れらしいのでつけない。  
 (最初の言語としてavaを触った民としては納得がいかないが。)
