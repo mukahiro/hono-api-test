@@ -9,6 +9,7 @@ open http://localhost:3000
 ```
 
 # ディレクトリ構成
+```
 src/  
  ┣ domain/                 # 【最内層】ビジネスルールとインターフェース  
  ┃ ┣ entities/             # 純粋なデータモデル（User.ts, Company.ts）  
@@ -42,6 +43,7 @@ src/
  ┣ shared/                 # プロジェクト全体で使うユーティリティ（Errors.ts等）  
  ┃  
  ┗ index.ts                # エントリーポイント（DIの組み立てとサーバー起動）  
+ ```
 
 ## controllers
 Honoのドキュメント的にはroutersの方が良いが、クリーンアーキテクチャを意識してcontrollersにしている。
@@ -54,7 +56,7 @@ AuthZ: Authorization (認可)
 通常は以下の命名規則に従う。  
 なお、各規則は以下の通り。
 
-| 名前|規則|  
+| 名前 | 規則 |  
 | kebab-case | すべて小文字で、単語間をハイフンでつなぐ。 |  
 | --- | --- |  
 | camelCase | 最初の単語は小文字で始め、2つ目以降の単語の先頭を大文字にする。 |  
