@@ -49,16 +49,16 @@ src/
 Honoのドキュメント的にはroutersの方が良いが、クリーンアーキテクチャを意識してcontrollersにしている。
 
 ## authnとauthz
-AuthN: Authentication (認証)  
-AuthZ: Authorization (認可)
+AuthN: Authentication (アクセスした人がゲストもしくは誰であるかを特定する「認証」)  
+AuthZ: Authorization (アクセスした人が操作を行えるかを確認する「認可」)
 
 # 命名規則
 通常は以下の命名規則に従う。  
 なお、各規則は以下の通り。
 
 | 名前 | 規則 |  
-| kebab-case | すべて小文字で、単語間をハイフンでつなぐ。 |  
 | --- | --- |  
+| kebab-case | すべて小文字で、単語間をハイフンでつなぐ。 |  
 | camelCase | 最初の単語は小文字で始め、2つ目以降の単語の先頭を大文字にする。 |  
 | PascalCase | すべての単語の先頭を大文字にする。 |  
 | snake_case | すべて小文字で、単語間をアンダースコアでつなぐ。 |  
