@@ -9,56 +9,56 @@ open http://localhost:3000
 ```
 
 # ディレクトリ構成
-src/
- ┣ domain/                 # 【最内層】ビジネスルールとインターフェース
- ┃ ┣ entities/             # 純粋なデータモデル（User.ts, Company.ts）
- ┃ ┣ repositories/         # DB操作のインターフェース（UserRepository.ts）
- ┃ ┣ authn/                # 認証のインターフェース（Authenticator.ts）
- ┃ ┗ policies/             # 認可のルール（ポリシー）を定義
- ┃   ┗ UserPolicy.ts
- ┃
- ┣ usecase/                # 【内層】アプリケーション固有のロジック
- ┃ ┣ user/                 # 機能ごとのディレクトリ
- ┃ ┣ authz/                # 認可ユースケース
- ┃ ┃ ┗ Authorizer.ts
- ┃ ┗ dto/                  # 層を跨ぐ際のデータ型定義（Request/Response DTO）
- ┃
- ┣ presentation/           # 【外層】外部（HTTP/UI）とのアダプター
- ┃ ┗ http/
- ┃   ┣ controllers/        # Controller（Hono Router）: 入力の受け口
- ┃   ┣ middlewares/        # AuthGuard（認証ゲートキーパー）
- ┃   ┃ ┗ AuthGuard.ts
- ┃   ┗ presenters/         # Presenter: 出力（JSON）の整形ロジック
- ┃
- ┣ infrastructure/         # 【最外層】具体的なライブラリの実装
- ┃ ┣ db/                   # Drizzleの設定
- ┃ ┃ ┣ schema.ts           # SQLite/Postgresのテーブル定義
- ┃ ┃ ┗ client.ts           # DB接続（local.db等）
- ┃ ┣ repositories/         # UserRepository の具体的なDrizzle実装
- ┃ ┗ authn/                 # Authenticator の具体的な実装
- ┃   ┣ BetterAuthAuthenticator.ts
- ┃   ┗ ClerkAuthenticator.ts
- ┃
- ┣ shared/                 # プロジェクト全体で使うユーティリティ（Errors.ts等）
- ┃
- ┗ index.ts                # エントリーポイント（DIの組み立てとサーバー起動）
+src/  
+ ┣ domain/                 # 【最内層】ビジネスルールとインターフェース  
+ ┃ ┣ entities/             # 純粋なデータモデル（User.ts, Company.ts）  
+ ┃ ┣ repositories/         # DB操作のインターフェース（UserRepository.ts）  
+ ┃ ┣ authn/                # 認証のインターフェース（Authenticator.ts）  
+ ┃ ┗ policies/             # 認可のルール（ポリシー）を定義  
+ ┃   ┗ UserPolicy.ts  
+ ┃  
+ ┣ usecase/                # 【内層】アプリケーション固有のロジック  
+ ┃ ┣ user/                 # 機能ごとのディレクトリ  
+ ┃ ┣ authz/                # 認可ユースケース  
+ ┃ ┃ ┗ Authorizer.ts  
+ ┃ ┗ dto/                  # 層を跨ぐ際のデータ型定義（Request/Response DTO）  
+ ┃  
+ ┣ presentation/           # 【外層】外部（HTTP/UI）とのアダプター  
+ ┃ ┗ http/  
+ ┃   ┣ controllers/        # Controller（Hono Router）: 入力の受け口  
+ ┃   ┣ middlewares/        # AuthGuard（認証ゲートキーパー）  
+ ┃   ┃ ┗ AuthGuard.ts  
+ ┃   ┗ presenters/         # Presenter: 出力（JSON）の整形ロジック  
+ ┃  
+ ┣ infrastructure/         # 【最外層】具体的なライブラリの実装  
+ ┃ ┣ db/                   # Drizzleの設定  
+ ┃ ┃ ┣ schema.ts           # SQLite/Postgresのテーブル定義  
+ ┃ ┃ ┗ client.ts           # DB接続（local.db等）  
+ ┃ ┣ repositories/         # UserRepository の具体的なDrizzle実装  
+ ┃ ┗ authn/                 # Authenticator の具体的な実装  
+ ┃   ┣ BetterAuthAuthenticator.ts  
+ ┃   ┗ ClerkAuthenticator.ts  
+ ┃  
+ ┣ shared/                 # プロジェクト全体で使うユーティリティ（Errors.ts等）  
+ ┃  
+ ┗ index.ts                # エントリーポイント（DIの組み立てとサーバー起動）  
 
 ## controllers
 Honoのドキュメント的にはroutersの方が良いが、クリーンアーキテクチャを意識してcontrollersにしている。
 
 ## authnとauthz
-AuthN: Authentication (認証)
+AuthN: Authentication (認証)  
 AuthZ: Authorization (認可)
 
 # 命名規則
-通常は以下の命名規則に従う。
+通常は以下の命名規則に従う。  
 なお、各規則は以下の通り。
 
-|名前|規則|
-|kebab-case|すべて小文字で、単語間をハイフンでつなぐ。|
-|camelCase|最初の単語は小文字で始め、2つ目以降の単語の先頭を大文字にする。|
-|PascalCase|すべての単語の先頭を大文字にする。|
-|snake_case|すべて小文字で、単語間をアンダースコアでつなぐ。|
+|名前|規則|  
+|kebab-case|すべて小文字で、単語間をハイフンでつなぐ。|  
+|camelCase|最初の単語は小文字で始め、2つ目以降の単語の先頭を大文字にする。|  
+|PascalCase|すべての単語の先頭を大文字にする。|  
+|snake_case|すべて小文字で、単語間をアンダースコアでつなぐ。|  
 |SCREAMING_SNAKE_CASE|すべて大文字で、単語間をアンダースコアでつなぐ。|
 
 ## 全体
@@ -66,29 +66,29 @@ AuthZ: Authorization (認可)
 - 略語を使いすぎない（一般的な略語は用いて良いが、自分だけが使うような略語は禁止）
 
 ## ディレクトリ・ファイル
-|対象|ケース|
-|ディレクトリ名|kebab-case|
-|ファイル名|kebab-case|
+|対象|ケース|  
+|ディレクトリ名|kebab-case|  
+|ファイル名|kebab-case|  
 |コンポネント名(JSX)|PascalCase|
 
 OS間での大文字小文字のトラブルを防止するため、kebab-caseを用いる。
 
 ## 変数・定数・関数
-|対象|ケース|
-|変数|camelCase|
-|関数|camelCase|
+|対象|ケース|  
+|変数|camelCase|  
+|関数|camelCase|  
 |定数|SCREAMING_SNAKE_CASE|
 
-関数は動詞で始める。findUser()
+関数は動詞で始める。findUser()  
 変数・定数でbooleanの場合はis,has,should,canなどで始める。isAdmin
 
 ## クラス・型・インターフェイス
-|対象|ケース|
-|ファイル名|kebab-case|
-|クラス名|PascalCase|
-|型名|PascalCase|
+|対象|ケース|  
+|ファイル名|kebab-case|  
+|クラス名|PascalCase|  
+|型名|PascalCase|  
 |インターフェイス名|PascalCase|
 
-インターフェイス名の接頭辞にIをつけるのは時代遅れらしいのでつけない。
+インターフェイス名の接頭辞にIをつけるのは時代遅れらしいのでつけない。  
 (最初の言語としてavaを触った民としては納得がいかないが。)
 
