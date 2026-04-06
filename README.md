@@ -98,3 +98,29 @@ OS間での大文字小文字のトラブルを防止するため、kebab-case�
 インターフェイス名の接頭辞にIをつけるのは時代遅れらしいのでつけない。  
 (最初の言語としてavaを触った民としては納得がいかないが。)
 
+## 名命例
+```
+// 📁 src/handlers/user-handler.ts (kebab-case)
+
+// 🏢 Class (PascalCase)
+export class AuthService {
+  // 📝 Variable (camelCase)
+  private readonly retryLimit = 3;
+
+  // 🛠️ Method (camelCase)
+  async verifyUser(userId: string): Promise<boolean> {
+    // ...
+  }
+}
+
+// 🏷️ Type/Interface (PascalCase)
+export type UserInfo = {
+  id: string;
+  userName: string; // プロパティもcamelCase
+};
+
+// 🛡️ Zod Schema (suffix Schema)
+export const createUserSchema = z.object({
+  email: z.string().email(),
+});
+```
