@@ -1,11 +1,8 @@
-// 認証後のユーザー情報の共通型
-export interface AuthUser {
-  id: string;
-  role: string;
-  companyId: string | null;
-}
+import type { Actor } from '../entities/actor.js';
 
-// 認証器のインターフェース
+/**
+ * 認証クラスのインターフェイス
+ */
 export interface Authenticator {
-  authenticate(request: Request): Promise<AuthUser | null>;
+  authenticate(request: Request): Promise<Actor | null>;
 }

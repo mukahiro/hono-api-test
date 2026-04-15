@@ -9,12 +9,14 @@ open http://localhost:3000
 ```
 
 # 技術選定
+このテストリポジトリで採用しているものには◎をつけています。
+
 ## フレームワーク
-### Hono
+### ◎ Hono
 Expressの後継的存在。モダン、自由度が高い、高速。デフォルトでTS対応。すでにクリーンアーキテクチャを意識して設計を行っているので、型があるNest.jsより、こちらの方が設計通りの実装が可能であると考えられる。
 
 ## 認証
-### Clerk
+### ◎ Clerk
 外部のIDasSを使用するという手。ライブラリを読み込むだけで使えるので、お手軽かつ安全。要件的には無料枠で十分足りる。
 
 ### better-auth
@@ -23,6 +25,15 @@ Expressの後継的存在。モダン、自由度が高い、高速。デフォ�
 ## DB
 未定だが、実装段階ではSQLiteを用いて手軽に実装していく方針。クリーンアーキテクチャのおかげで、インフラの付け替えを手軽にできる（はず）なので、後に外部のRDBにつなげる。
 
+## ORM
+TypeScriptでのデータ型の定義とRDBのデータの定義を相互に変換したり、対応づける技術。
+
+### ◎ Drizzle ORM
+TypeScriptでスキーマを定義できる。よくHonoと組み合わせて使われる。
+
+### Prizma
+schema.prismaという独自の形式でスキーマを定義する。
+
 ## ストレージ
 未定。
 
@@ -30,45 +41,40 @@ Expressの後継的存在。モダン、自由度が高い、高速。デフォ�
 ```
 src/  
  ┣ domain/                 # 【最内層】ビジネスルールとインターフェース  
- ┃ ┣ entities/             # 純粋なデータモデル（User.ts, Company.ts）  
- ┃ ┣ repositories/         # DB操作のインターフェース（UserRepository.ts）  
- ┃ ┣ authn/                # 認証のインターフェース（Authenticator.ts）  
- ┃ ┗ policies/             # 認可のルール（ポリシー）を定義  
- ┃   ┗ UserPolicy.ts  
+ ┃ ┣ entities/             # 純粋なデータモデル（user.ts, company.ts）  
+ ┃ ┣ repositories/         # DB操作のインターフェース（user-repository.ts）  
+ ┃ ┣ auth/                # 認証のインターフェース（authenticator.ts）  
+ ┃ ┗ policies/             # 認可のルール（ポリシー）を定義（user-policy.ts）  
  ┃  
  ┣ usecase/                # 【内層】アプリケーション固有のロジック  
  ┃ ┣ user/                 # 機能ごとのディレクトリ  
- ┃ ┣ authz/                # 認可ユースケース  
- ┃ ┃ ┗ Authorizer.ts  
  ┃ ┗ dto/                  # 層を跨ぐ際のデータ型定義（Request/Response DTO）  
  ┃  
  ┣ presentation/           # 【外層】外部（HTTP/UI）とのアダプター  
- ┃ ┗ http/  
- ┃   ┣ controllers/        # Controller（Hono Router）: 入力の受け口  
- ┃   ┣ middlewares/        # AuthGuard（認証ゲートキーパー）  
- ┃   ┃ ┗ AuthGuard.ts  
- ┃   ┗ presenters/         # Presenter: 出力（JSON）の整形ロジック  
+ ┃ ┣ controllers/          # Controller（Hono Router）: 入力の受け口  
+ ┃ ┣ middlewares/          # AuthGuard（認証ゲートキーパー）  
+ ┃ ┃ ┗ auth-guard.ts  
+ ┃ ┣ presenters/           # Presenter: 出力（JSON）の整形ロジック  
+ ┃ ┗ hono-env.ts           # Honoの環境変数を定義  
  ┃  
  ┣ infrastructure/         # 【最外層】具体的なライブラリの実装  
  ┃ ┣ db/                   # Drizzleの設定  
  ┃ ┃ ┣ schema.ts           # SQLite/Postgresのテーブル定義  
  ┃ ┃ ┗ client.ts           # DB接続（local.db等）  
  ┃ ┣ repositories/         # UserRepository の具体的なDrizzle実装  
- ┃ ┗ authn/                 # Authenticator の具体的な実装  
- ┃   ┣ BetterAuthAuthenticator.ts  
- ┃   ┗ ClerkAuthenticator.ts  
- ┃  
- ┣ shared/                 # プロジェクト全体で使うユーティリティ（Errors.ts等）  
+ ┃ ┗ auth/                 # Authenticator の具体的な実装  
+ ┃   ┣ better-auth-authenticator.ts  
+ ┃   ┗ clerk-authenticator.ts  
  ┃  
  ┗ index.ts                # エントリーポイント（DIの組み立てとサーバー起動）  
  ```
 
-## controllers
-Honoのドキュメント的にはroutersの方が良いが、クリーンアーキテクチャを意識してcontrollersにしている。
+## Controllers
+Honoのドキュメント的にはroutersの方が良いが、クリーンアーキテクチャを意識してcontrollersにしている。  
 
-## authnとauthz
-AuthN: Authentication (アクセスした人がゲストもしくは誰であるかを特定する「認証」)  
-AuthZ: Authorization (アクセスした人が操作を行えるかを確認する「認可」)
+## AuthenticationとAuthorization
+Authentication (アクセスした人がゲストもしくは誰であるかを特定する「認証」) : auth, authn  
+Authorization (アクセスした人が操作を行えるかを確認する「認可」) : authz   
 
 # 命名規則
 通常は以下の命名規則に従う。  

@@ -1,6 +1,10 @@
 import { createClerkClient } from '@clerk/backend';
-import type { Authenticator, AuthUser } from "../../domain/auth/authenticator.js";
+import type { Authenticator } from "../../domain/auth/authenticator.js";
+import type { Actor } from '../../domain/entities/actor.js';
 
+/**
+ * 外部の認証サービスClerkによる認証の実装
+ */
 export class ClerkAuthenticator implements Authenticator {
   private clerk;
 
@@ -11,7 +15,12 @@ export class ClerkAuthenticator implements Authenticator {
     });
   }
 
-  async authenticate(request: Request): Promise<AuthUser | null> {
+  /**
+   * 認証を行う
+   * @param request リクエスト
+   * @returns 認証に成功：アクター情報　失敗：null
+   */
+  async authenticate(request: Request): Promise<Actor | null> {
     try {
       const { isSignedIn, toAuth } = await this.clerk.authenticateRequest(request);
 
@@ -25,6 +34,7 @@ export class ClerkAuthenticator implements Authenticator {
         id: auth.userId,
         role: (auth.sessionClaims?.role as string) || "general",
         companyId: (auth.sessionClaims?.companyId as string) || null,
+        name: (auth.sessionClaims?.name as string) || "noname",
       };
     } catch (error) {
       console.error("Clerk authentication error:", error);
