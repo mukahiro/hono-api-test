@@ -48,6 +48,7 @@ schema.prismaという独自の形式でスキーマを定義する。
 
 ## バリデーション
 TODO: バリデーションについても検討する必要あり！TypeScriptは型安全だが、それはコンパイル時の話であって、実行時は保証されない。特にAPIは外部からデータを受け取るので、バリデーションが必須！
+https://zenn.dev/pocopota/articles/zod-introduction
 
 ## [その他](docs/other.md)
 Geminiと話した内容をのせた
