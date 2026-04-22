@@ -2,13 +2,13 @@ import { Hono } from "hono";
 import { serve } from '@hono/node-server'
 import { logger } from "hono/logger";
 import { prettyJSON } from "hono/pretty-json";
-
-import { ClerkAuthenticator } from "./infrastructure/auth/clerk-authenticator.js";
 import { UserRepository } from "./infrastructure/repositories/user-repository.js";
-
 import { createAuthGuard } from "./presentation/middlewares/auth-guard.js";
 import { UserController } from "./presentation/controllers/user-controller.js";
+import { AuthController } from "./presentation/controllers/auth-controller.js";
 import type { HonoEnv } from './presentation/hono-env.js';
+import { auth } from "./infrastructure/auth/better-auth.js";
+import { BetterAuthAuthenticator } from "./infrastructure/auth/better-auth-authenticator.js";
 
 // Hono アプリの初期化
 const app = new Hono<HonoEnv>();
@@ -17,12 +17,14 @@ const app = new Hono<HonoEnv>();
 app.use("*", logger());
 app.use("*", prettyJSON());
 
-// 認証ゲートキーパーの生成
-const authenticator = new ClerkAuthenticator();
-const authGuard = createAuthGuard(authenticator);
+// 認証(better-auth)のエンドポイント
+const authController = new AuthController();
+app.route("/api/auth", authController.handler);
 
 // 認証ミドルウェアの有効化
 // ここで指定したパスではミドルウェアとして設定した認証機能が有効になる
+const authenticator = new BetterAuthAuthenticator();
+const authGuard = createAuthGuard(authenticator);
 app.use("/api/*", authGuard);
 
 // サーバの起動チェック用のルートページ
