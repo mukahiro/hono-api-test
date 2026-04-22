@@ -1,5 +1,5 @@
-import type { Actor } from '../entities/actor.js';
-import type { User } from '../entities/user.js';
+import type { Actor } from '../entities/actor.entity.js';
+import type { User } from '../entities/user.entity.js';
 
 /**
  * ユーザー関連の認可に関するポリシーを定義したクラス

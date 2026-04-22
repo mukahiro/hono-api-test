@@ -1,8 +1,8 @@
-import type { Actor } from '../entities/actor.js';
+import type { Actor } from '../../domain/entities/actor.entity.js';
 
 /**
  * 認証クラスのインターフェイス
  */
-export interface Authenticator {
+export interface AuthenticationInterface {
   authenticate(request: Request): Promise<Actor | null>;
 }

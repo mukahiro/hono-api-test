@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { db } from "../db/client.js";
-import * as schema from "../db/schema.js";
+import { db } from "../database/client.js";
+import * as schema from "../database/schema.js";
 
 // better-authのインスタンスを生成
 export const auth = betterAuth({

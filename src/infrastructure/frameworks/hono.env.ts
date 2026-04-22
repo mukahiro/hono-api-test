@@ -1,7 +1,7 @@
-import type { Actor } from '../domain/entities/actor.js';
+import type { Actor } from '../../domain/entities/actor.entity.js';
 
 // Honoの環境設定
-export type HonoEnv = {
+export type Env = {
   // リクエスト内で使える変数の定義
   Variables: {
     actor: Actor;

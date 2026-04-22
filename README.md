@@ -54,43 +54,30 @@ https://zenn.dev/pocopota/articles/zod-introduction
 Geminiと話した内容をのせた
 
 # ディレクトリ構成
-```
-src/  
- ┣ domain/                 # 【最内層】ビジネスルールとインターフェース  
- ┃ ┣ entities/             # 純粋なデータモデル（user.ts, company.ts）  
- ┃ ┣ repositories/         # DB操作のインターフェース（user-repository.ts）  
- ┃ ┣ auth/                # 認証のインターフェース（authenticator.ts）  
- ┃ ┗ policies/             # 認可のルール（ポリシー）を定義（user-policy.ts）  
- ┃  
- ┣ usecase/                # 【内層】アプリケーション固有のロジック  
- ┃ ┣ user/                 # 機能ごとのディレクトリ  
- ┃ ┗ dto/                  # 層を跨ぐ際のデータ型定義（Request/Response DTO）  
- ┃  
- ┣ presentation/           # 【外層】外部（HTTP/UI）とのアダプター  
- ┃ ┣ controllers/          # Controller（Hono Router）: 入力の受け口  
- ┃ ┣ middlewares/          # AuthGuard（認証ゲートキーパー）  
- ┃ ┃ ┗ auth-guard.ts  
- ┃ ┣ presenters/           # Presenter: 出力（JSON）の整形ロジック  
- ┃ ┗ hono-env.ts           # Honoの環境変数を定義  
- ┃  
- ┣ infrastructure/         # 【最外層】具体的なライブラリの実装  
- ┃ ┣ db/                   # Drizzleの設定  
- ┃ ┃ ┣ schema.ts           # SQLite/Postgresのテーブル定義  
- ┃ ┃ ┗ client.ts           # DB接続（local.db等）  
- ┃ ┣ repositories/         # UserRepository の具体的なDrizzle実装  
- ┃ ┗ auth/                 # Authenticator の具体的な実装  
- ┃   ┣ better-auth-authenticator.ts  
- ┃   ┗ clerk-authenticator.ts  
- ┃  
- ┗ index.ts                # エントリーポイント（DIの組み立てとサーバー起動）  
  ```
-
-## Controllers
-Honoのドキュメント的にはroutersの方が良いが、クリーンアーキテクチャを意識してcontrollersにしている。  
+ src/
+├── domain/                 # 【最内層：Domain層】純粋なビジネスルール
+│   ├── entities/           # Drizzleに依存しない純粋な型定義（例: user.entity.ts）
+│   ├── policies/           # 認可基準（例: "投稿者本人のみ編集可能"）
+│   └── services/           # 複数エンティティにまたがるドメイン知識
+├── application/            # 【内層：Application層】ユースケースと抽象化
+│   ├── usecases/           # 手続き的なロジック（例: get-user-profile.ts）
+│   └── ports/              # 外界へのインターフェース（Repository, Auth, Storage等のInterface）
+├── adapters/               # 【外層：Interface Adapter層】変換器
+│   ├── controllers/        # Honoのハンドラ、リクエストのパース
+│   ├── repositories/       # Drizzleを用いたRepository実装（Application/Portsを実装）
+│   └── presenters/         # レスポンス形式の整形（Honoのc.json呼び出し等）
+├── infrastructure/         # 【最外層：Infrastructure層】具体的な技術スタック
+│   ├── database/           # Drizzle接続設定、schema.ts（DBの物理構造）
+│   ├── authentication/     # better-authの設定本体
+│   └── frameworks/         # HonoのAppインスタンス、ルーティング定義
+├── shared/                 # 全レイヤーで共通利用するユーティリティ（任意）
+└── index.ts                # エントリーポイント
+```
 
 ## AuthenticationとAuthorization
-Authentication (アクセスした人がゲストもしくは誰であるかを特定する「認証」) : auth, authn  
-Authorization (アクセスした人が操作を行えるかを確認する「認可」) : authz   
+Authentication (アクセスした人がゲストもしくは誰であるかを特定する「認証」) : auth
+Authorization (アクセスした人が操作を行えるかを確認する「認可」) 
 
 # 命名規則
 通常は以下の命名規則に従う。  
@@ -115,7 +102,8 @@ Authorization (アクセスした人が操作を行えるかを確認する「�
 | ファイル名 | kebab-case |  
 | コンポネント名(JSX) | PascalCase |
 
-OS間での大文字小文字のトラブルを防止するため、kebab-caseを用いる。
+OS間での大文字小文字のトラブルを防止するため、kebab-caseを用いる。  
+ファイル名では必要に応じて、`user.entity.ts`のようにドットを用いる。
 
 ## 変数・定数・関数
 | 対象 | ケース |  

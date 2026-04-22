@@ -1,11 +1,11 @@
 import { createClerkClient } from '@clerk/backend';
-import type { Authenticator } from "../../domain/auth/authenticator.js";
-import type { Actor } from '../../domain/entities/actor.js';
+import type { AuthenticationInterface } from "../../application/ports/authentication.interface.js";
+import type { Actor } from '../../domain/entities/actor.entity.js';
 
 /**
  * 外部の認証サービスClerkによる認証の実装
  */
-export class ClerkAuthenticator implements Authenticator {
+export class ClerkAuthenticator implements AuthenticationInterface {
   private clerk;
 
   constructor() {

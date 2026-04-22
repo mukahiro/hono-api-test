@@ -1,12 +1,12 @@
 import { eq } from "drizzle-orm";
-import { db } from "../db/client.js";
-import { user } from "../db/schema.js";
-import type { IUserRepository } from "../../domain/repositories/user-repository.js";
+import { db } from "../../infrastructure/database/client.js";
+import { user } from "../../infrastructure/database/schema.js";
+import type { UserRepositoryInterface } from "../../application/ports/user-repository.interface.js";
 
 /**
  * ユーザーリポジトリの実装
  */
-export class UserRepository implements IUserRepository {
+export class UserRepository implements UserRepositoryInterface {
 
   /**
    * IDを用いてユーザー情報を取得する

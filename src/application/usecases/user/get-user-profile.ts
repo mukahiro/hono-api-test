@@ -1,12 +1,12 @@
-import type { Actor } from "../../domain/entities/actor.js";
-import { UserPolicy } from "../../domain/policies/user-policy.js";
-import type { IUserRepository } from "../../domain/repositories/user-repository.js";
+import type { Actor } from "../../../domain/entities/actor.entity.js";
+import { UserPolicy } from "../../../domain/policies/user.policy.js";
+import type { UserRepositoryInterface } from "../../ports/user-repository.interface.js";
 
 /**
  * ユーザー情報を取得するユースケースクラス
  */
 export class GetUserProfileUseCase {
-  constructor(private userRepository: IUserRepository) {}
+  constructor(private userRepository: UserRepositoryInterface) {}
 
   /**
    * ユースケースの実行

@@ -1,9 +1,9 @@
 // src/infrastructure/auth/better-auth-authenticator.ts
-import type { Authenticator } from "../../domain/auth/authenticator.js";
-import type { Actor } from "../../domain/entities/actor.js";
+import type { AuthenticationInterface } from "../../application/ports/authentication.interface.js";
+import type { Actor } from "../../domain/entities/actor.entity.js";
 import { auth } from "./better-auth.js"; // betterAuth({ ... }) の設定ファイル
 
-export class BetterAuthAuthenticator implements Authenticator {
+export class BetterAuthAuthenticator implements AuthenticationInterface {
   /**
    * better-auth を使用してリクエストから Actor を取得する
    */

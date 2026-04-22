@@ -1,8 +1,8 @@
-import type { User } from "../entities/user.js";
+import type { User } from "../../domain/entities/user.entity.js";
 
 /**
  * ユーザーリポジトリのインターフェイス
  */
-export interface IUserRepository {
+export interface UserRepositoryInterface {
   findById(id: string): Promise<User | null>;
 }
