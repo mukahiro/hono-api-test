@@ -70,6 +70,7 @@ Geminiと話した内容をのせた
 ├── infrastructure/         # 【最外層：Infrastructure層】具体的な技術スタック
 │   ├── database/           # Drizzle接続設定、schema.ts（DBの物理構造）
 │   ├── authentication/     # better-authの設定本体
+│   ├── di/                 # 依存性の注入を行う（例: user-module.ts）
 │   └── frameworks/         # HonoのAppインスタンス、ルーティング定義
 ├── shared/                 # 全レイヤーで共通利用するユーティリティ（任意）
 └── index.ts                # エントリーポイント
